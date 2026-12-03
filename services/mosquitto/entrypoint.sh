@@ -21,6 +21,5 @@ mkdir -p "$(dirname "$passwd_file")"
 rm -f "$passwd_file"
 mosquitto_passwd -c -b "$passwd_file" "$MQTT_HA_USERNAME" "$MQTT_HA_PASSWORD"
 mosquitto_passwd -b "$passwd_file" "$MQTT_AGENT_USERNAME" "$MQTT_AGENT_PASSWORD"
-chown -R mosquitto:mosquitto /mosquitto/auth
 
 exec /docker-entrypoint.sh "$@"

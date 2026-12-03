@@ -5,7 +5,7 @@ target=/custom_components/healthsync
 staged=/custom_components/.healthsync-next
 
 rm -rf "${staged}"
-cp -a /source/healthsync "${staged}"
+cp -R /source/healthsync "${staged}"
 rm -rf "${target}"
 mv "${staged}" "${target}"
 

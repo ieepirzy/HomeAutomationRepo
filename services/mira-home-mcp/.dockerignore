@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 tests/
+.git
+.env*
+__pycache__
+node_modules
+*.md

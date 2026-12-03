@@ -5,7 +5,7 @@ target=/custom_components/localtuya
 staged=/custom_components/.localtuya-next
 
 rm -rf "${staged}"
-cp -a /source/localtuya "${staged}"
+cp -R /source/localtuya "${staged}"
 rm -rf "${target}"
 mv "${staged}" "${target}"
 

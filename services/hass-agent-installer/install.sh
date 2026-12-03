@@ -5,7 +5,7 @@ target=/custom_components/hass_agent
 staged=/custom_components/.hass_agent-next
 
 rm -rf "${staged}"
-cp -a /source/hass_agent "${staged}"
+cp -R /source/hass_agent "${staged}"
 rm -rf "${target}"
 mv "${staged}" "${target}"
 

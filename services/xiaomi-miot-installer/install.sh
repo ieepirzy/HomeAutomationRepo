@@ -5,7 +5,7 @@ target=/custom_components/xiaomi_miot
 staged=/custom_components/.xiaomi-miot-next
 
 rm -rf "${staged}"
-cp -a /source/xiaomi_miot "${staged}"
+cp -R /source/xiaomi_miot "${staged}"
 rm -rf "${target}"
 mv "${staged}" "${target}"
 

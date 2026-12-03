@@ -17,7 +17,15 @@ RUN test -n "${HEALTHSYNC_VERSION}" \
 
 FROM alpine:3.22
 
+# One-shot installer: copies the payload into the custom_components bind mount.
+# Runs unprivileged; the host directory must be writable by uid 10001.
+RUN addgroup -S -g 10001 installer \
+    && adduser -S -D -H -u 10001 -G installer -s /sbin/nologin installer \
+    && rm -f /usr/bin/wget
+
 COPY --from=fetch /payload/healthsync /source/healthsync
 COPY install.sh /usr/local/bin/install-healthsync
+
+USER 10001:10001
 
 ENTRYPOINT ["/usr/local/bin/install-healthsync"]
